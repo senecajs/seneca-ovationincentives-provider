@@ -1,7 +1,11 @@
 /* Copyright © 2022 Seneca Project Contributors, MIT License. */
 
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+
 import * as Fs from 'fs'
 import * as Http from 'http'
+import * as Path from 'path'
 
 // const Fetch = require('node-fetch')
 
@@ -12,13 +16,17 @@ const SenecaMsgTest = require('seneca-msg-test')
 import OvationIncentivesProvider from '../src/ovationincentives-provider'
 import OvationIncentivesProviderDoc from '../src/OvationIncentivesProvider-doc'
 
-const BasicMessages = require('./basic.messages.js')
+// npm test runs this file compiled, from dist-test/test. The fixture files
+// stay in test/.
+const TEST_DIR = Path.join(__dirname, '..', '..', 'test')
+
+const BasicMessages = require(Path.join(TEST_DIR, 'basic.messages.js'))
 
 
 // Only run some tests locally (not on Github Actions).
 let Config = undefined
-if (Fs.existsSync(__dirname + '/local-config.js')) {
-  Config = require('./local-config')
+if (Fs.existsSync(TEST_DIR + '/local-config.js')) {
+  Config = require(Path.join(TEST_DIR, 'local-config'))
 }
 
 // The env plugin needs the Ovation client id and secret: test/local-env.js
@@ -33,13 +41,13 @@ process.env.OVATION_SECRET ??= 'test-secret'
 describe('ovationincentives-provider', () => {
 
   test('happy', async () => {
-    expect(OvationIncentivesProvider).toBeDefined()
-    expect(OvationIncentivesProviderDoc).toBeDefined()
+    assert.notEqual(OvationIncentivesProvider, undefined)
+    assert.notEqual(OvationIncentivesProviderDoc, undefined)
 
     const seneca = await makeSeneca()
 
-    expect(await seneca.post('sys:provider,provider:ovationincentives,get:info'))
-      .toMatchObject({
+    assert.partialDeepStrictEqual(
+      await seneca.post('sys:provider,provider:ovationincentives,get:info'), {
         ok: true,
         name: 'ovationincentives',
       })
@@ -95,19 +103,19 @@ describe('ovationincentives-provider', () => {
         })
         .save$()
 
-      expect(code.Code).toEqual('MOCK-CODE-1')
-      expect(code.Value).toEqual(10)
+      assert.equal(code.Code, 'MOCK-CODE-1')
+      assert.equal(code.Value, 10)
 
-      expect(mock.calls).toEqual([
+      assert.deepEqual(mock.calls, [
         { method: 'POST', path: '/api/Code', auth: 'none', status: 401 },
         { method: 'POST', path: '/connect/token', auth: 'basic', status: 200 },
         { method: 'POST', path: '/api/Code', auth: 'bearer', status: 200 },
       ])
-      expect(mock.tokenRequest).toEqual({
+      assert.deepEqual(mock.tokenRequest, {
         grant_type: 'client_credentials',
         scope: 'ovation_sandbox',
       })
-      expect(mock.codeRequest).toMatchObject({
+      assert.partialDeepStrictEqual(mock.codeRequest, {
         SchemeId: 502,
         Recipient: { Email: 'alice@example.com' },
       })
@@ -166,7 +174,7 @@ async function makeSeneca(options?: any) {
     .use('@seneca/entity')
     .use('@seneca/env', {
       // debug: true,
-      file: [__dirname + '/local-env.js;?'],
+      file: [TEST_DIR + '/local-env.js;?'],
       var: {
         $OVATION_CLIENT: String,
         $OVATION_SECRET: String,
