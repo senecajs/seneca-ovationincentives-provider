@@ -85,7 +85,15 @@ $ npm install seneca@^4 @seneca/entity @seneca/provider @seneca/env @seneca/ovat
 
 ## Options
 
-*None.*
+* `url` : string <i><small>"https://external-sandbox.ovationincentives.com/"</small></i>
+* `live` : boolean <i><small>false</small></i>
+* `authurl` : string <i><small>"https://auth.ovationincentives.com/connect/token"</small></i>
+* `proxyurl` : string <i><small>""</small></i>
+* `proxysecret` : string <i><small>""</small></i>
+* `fetch` : function
+* `debug` : boolean <i><small>false</small></i>
+* `retry.config.retryDelay` : number <i><small>100</small></i>
+* `entity` : object
 
 
 <!--END:options-->
@@ -95,8 +103,8 @@ $ npm install seneca@^4 @seneca/entity @seneca/provider @seneca/env @seneca/ovat
 
 ## Action Patterns
 
-* ["sys":"entity","base":"ovationincentives","cmd":"save","name":"code","zone":"provider"](#-sysentitybaseovationincentivescmdsavenamecodezoneprovider-)
-* ["sys":"provider","get":"info","provider":"ovationincentives"](#-sysprovidergetinfoproviderovationincentives-)
+* [sys:entity,base:ovationincentives,cmd:save,name:code,zone:provider](#-sysentitybaseovationincentivescmdsavenamecodezoneprovider-)
+* [sys:provider,get:info,provider:ovationincentives](#-sysprovidergetinfoproviderovationincentives-)
 
 
 <!--END:action-list-->
@@ -106,14 +114,14 @@ $ npm install seneca@^4 @seneca/entity @seneca/provider @seneca/env @seneca/ovat
 
 ## Action Descriptions
 
-### &laquo; `"sys":"entity","base":"ovationincentives","cmd":"save","name":"code","zone":"provider"` &raquo;
+### &laquo; `sys:entity,base:ovationincentives,cmd:save,name:code,zone:provider` &raquo;
 
 No description provided.
 
 
 
 ----------
-### &laquo; `"sys":"provider","get":"info","provider":"ovationincentives"` &raquo;
+### &laquo; `sys:provider,get:info,provider:ovationincentives` &raquo;
 
 No description provided.
 
